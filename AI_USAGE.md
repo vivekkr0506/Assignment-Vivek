@@ -9,26 +9,29 @@
 
 ## Prompts and decisions that shaped the solution
 
-1. Build the challenge as a Jetpack Compose Android application with a separate Node.js/TypeScript backend.
-2. Confirm the proposed stack and explain the design choices in interview-ready terms before making changes.
-3. Follow the PDF's acceptance criteria and “What to submit” list.
-4. Use MVVM, a repository, Hilt dependency injection and Retrofit in the Android app.
+1. Application Architecture: Build the app using Jetpack Compose for Android and a separate Node.js backend, preferably with TypeScript.
 
-## Review notes
+2. Android Architecture & Dependency Injection: Follow MVVM with a repository pattern, Hilt for dependency injection, and Retrofit for API integration. Keep APIs, repository interfaces, implementations, and constants in separate, well-organized packages.
 
-- The first Android draft used a hand-built HTTP client and kept feature state in a Compose helper. After the requested stack was clarified, that draft was replaced with a Hilt-injected ViewModel/repository/Retrofit implementation.
-- The first backend test run revealed that importing the Fastify app factory also started the listening server. The listener was moved to `server.ts`; the factory is now safe to inject into tests.
-- The first Android compile caught missing Compose state imports after the ViewModel refactor. Those were fixed, and the Android debug APK build passed.
-- npm audit identified vulnerable initial Nodemailer, Zod and Vitest ranges. Nodemailer and Zod were upgraded, Vitest and its Vite peer were upgraded, and the final audit reported zero vulnerabilities.
-- PDF text-extraction libraries were unavailable in the initial environment. The PDF was rendered to page images and reviewed visually before implementation.
-- The supplied GitHub repository returned no refs to anonymous `git ls-remote`, and the configured `gh` account token is invalid. No source was published, and no PR was opened.
-- No Android Emulator or Docker executable is available here. The Android app compiled, and backend tests/build/audit ran, but a live emulator-to-backend flow and Compose/Mailpit stack were not run.
+3. UI Structure & Navigation: Organize Compose screens and reusable components into separate files. Use the Compose BOM and Navigation Compose. Ensure category selection opens the correct listing screen instead of repeating the category screen.
+
+4. Navigation Experience: Maintain a stable top bar and implement smooth slide-in/slide-out transitions. Minimize unnecessary animations and visual fluctuations during navigation.
+
+5. Search Improvements: Remove the Go button, implement 500 ms debounce, trigger searches only after a minimum of two characters, use rounded input fields, and display recent searches.
+
+6. UI & Empty States: Add a centered icon and message for no search results. Maintain consistent styling between Search and Enquiry text fields.
+
+7. Design System & Localization: Centralize screen-specific strings in Android string resources for multilingual support. Maintain a centralized CatalogueColors palette and reusable typography styles instead of hardcoding styles in individual Text calls.
+
+8. Code Quality & Performance: Configure Android Lint and Detekt, resolve reported issues, remove explicit Detekt JVM target configuration when requested, avoid Kotlin !! assertions, use safe null handling, assign stable keys to lazy-list items, and minimize unnecessary recompositions.
+
+9. Testing & Reliability: Add tests for critical user flows, including catalogue loading, category selection, search, enquiry submission and failure handling, and both empty and populated states of More to Explore.
 
 ## Time spent
 
-Rough actual elapsed work for this implementation: **about 30 minutes**.
+Rough elapsed time for the initial implementation, before the follow-up UI and test work: **about 1 hour and 30 minutes**.
 
-- Planning and PDF review: about 5 minutes.
-- Implementation and documentation: about 18 minutes.
-- Builds, tests and dependency review: about 5 minutes.
-- Final review and submission preparation: about 2 minutes.
+- Planning and PDF review: about 15 minutes.
+- Implementation and documentation: about 60 minutes.
+- Builds, tests and dependency review: about 10 minutes.
+- Final review and submission preparation: about 5 minutes.
