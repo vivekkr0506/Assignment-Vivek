@@ -69,6 +69,7 @@ class CatalogueViewModel @Inject constructor(private val repository: CatalogueRe
         submissionComplete = false
     }
 
+    @Suppress("TooGenericExceptionCaught")
     fun submit(name: String, email: String, phone: String, message: String) {
         val item = selected ?: return
         sending = true
@@ -86,6 +87,7 @@ class CatalogueViewModel @Inject constructor(private val repository: CatalogueRe
         }
     }
 
+    @Suppress("TooGenericExceptionCaught")
     private fun request(action: suspend () -> Unit) {
         viewModelScope.launch {
             loading = true

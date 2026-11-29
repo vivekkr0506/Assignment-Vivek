@@ -32,6 +32,10 @@ import com.officeworks.ui.components.SectionTitle
 @Composable
 fun SearchScreen(state: CatalogueViewModel, onSearch: (String) -> Unit, onOpenProduct: (Int) -> Unit) {
     var query by remember { mutableStateOf("") }
+    val isLoading = state.loading
+    val error = state.error
+    val searchResults = state.searchResults
+
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
         SectionTitle("Search the catalogue", "Try a product, material or category")
         Spacer(Modifier.height(12.dp))
@@ -42,11 +46,11 @@ fun SearchScreen(state: CatalogueViewModel, onSearch: (String) -> Unit, onOpenPr
         }
         Spacer(Modifier.height(14.dp))
         when {
-            state.loading -> LoadingPanel()
-            state.error != null -> ErrorPanel(state.error!!, onRetry = { if (query.isNotBlank()) onSearch(query.trim()) })
-            state.searchResults != null && state.searchResults!!.isEmpty() -> Text("No products matched “$query”. Try another search.", color = Color(0xFF62716B), modifier = Modifier.padding(top = 12.dp))
-            state.searchResults != null -> LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(state.searchResults!!, key = { it.id }) { ProductRow(it) { onOpenProduct(it.id) } }
+            isLoading -> LoadingPanel()
+            error != null -> ErrorPanel(error, onRetry = { if (query.isNotBlank()) onSearch(query.trim()) })
+            searchResults != null && searchResults.isEmpty() -> Text("No products matched “$query”. Try another search.", color = Color(0xFF62716B), modifier = Modifier.padding(top = 12.dp))
+            searchResults != null -> LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(searchResults, key = { it.id }) { ProductRow(it) { onOpenProduct(it.id) } }
             }
             else -> Text("Search product names, descriptions and categories.", color = Color(0xFF62716B), modifier = Modifier.padding(top = 12.dp))
         }

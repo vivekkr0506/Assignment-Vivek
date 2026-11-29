@@ -28,11 +28,14 @@ import com.officeworks.ui.components.toCategoryTitle
 
 @Composable
 fun ProductDetailScreen(state: CatalogueViewModel, onBack: () -> Unit, onEnquire: () -> Unit, onRetry: () -> Unit) {
+    val product = state.selected
+    val isLoading = state.loading
+    val error = state.error
+
     Column(Modifier.fillMaxSize()) {
         DetailTopBar("Product details", onBack)
-        val product = state.selected
-        if (state.loading && product == null) LoadingPanel(Modifier.weight(1f))
-        else if (state.error != null && product == null) ErrorPanel(state.error!!, onRetry, Modifier.padding(20.dp))
+        if (isLoading && product == null) LoadingPanel(Modifier.weight(1f))
+        else if (error != null && product == null) ErrorPanel(error, onRetry, Modifier.padding(20.dp))
         else if (product != null) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp)) {
                 RemoteProductImage(product.id, Modifier.fillMaxWidth().height(270.dp).clip(RoundedCornerShape(22.dp)))

@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -37,11 +38,17 @@ fun HomeScreen(
     onOpenCategory: (String) -> Unit,
     onOpenProduct: (Product) -> Unit
 ) {
+    val categories = state.categories
+    val featured = state.featured
+    val error = state.error
+    val isLoading = state.loading
+    val visibleCategories = remember(categories) { categories.take(3) }
+
     LazyColumn(
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        item {
+        item(key = "hero") {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Color(0xFFE2E9E1)).padding(22.dp)) {
                 Text("THE EVERYDAY EDIT", color = Color(0xFF537166), fontSize = 11.sp, letterSpacing = 1.8.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))
@@ -50,19 +57,19 @@ fun HomeScreen(
                 Text("Browse considered finds for home and life.", color = Color(0xFF53615B), fontSize = 14.sp)
             }
         }
-        item { SectionTitle("Shop by category", "A place for everything") }
-        item {
+        item(key = "category-title") { SectionTitle("Shop by category", "A place for everything") }
+        item(key = "category-chips") {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                state.categories.take(3).forEach { name ->
+                visibleCategories.forEach { name ->
                     OutlinedButton(onClick = { onOpenCategory(name) }, shape = RoundedCornerShape(14.dp)) {
                         Text(name.toCategoryTitle(), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
         }
-        item { SectionTitle("Top rated", "Loved by our customers") }
-        if (state.error != null && state.featured.isEmpty()) item { ErrorPanel(state.error!!, onRetry) }
-        if (state.loading && state.featured.isEmpty()) item { LoadingPanel() }
-        items(state.featured, key = { it.id }) { product -> ProductRow(product) { onOpenProduct(product) } }
+        item(key = "featured-title") { SectionTitle("Top rated", "Loved by our customers") }
+        if (error != null && featured.isEmpty()) item(key = "load-error") { ErrorPanel(error, onRetry) }
+        if (isLoading && featured.isEmpty()) item(key = "loading") { LoadingPanel() }
+        items(featured, key = { "home-product-${it.id}" }) { product -> ProductRow(product) { onOpenProduct(product) } }
     }
 }

@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.detekt)
 }
 
 android {
@@ -41,6 +42,17 @@ android {
         compose = true
         buildConfig = true
     }
+    lint {
+        abortOnError = true
+        checkReleaseBuilds = true
+    }
+}
+
+detekt {
+    toolVersion = libs.versions.detekt.get()
+    config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
+    buildUponDefaultConfig = true
+    ignoreFailures = false
 }
 
 dependencies {
