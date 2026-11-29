@@ -33,5 +33,6 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideCatalogueApi(retrofit: Retrofit): CatalogueApi = retrofit.create(CatalogueApi::class.java)
+    fun provideCatalogueApi(retrofit: Retrofit): CatalogueApi =
+        retrofit.create(CatalogueApi::class.java)
 }

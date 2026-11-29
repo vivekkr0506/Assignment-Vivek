@@ -10,11 +10,18 @@ import com.officeworks.data.model.EnquiryRequest
 import com.officeworks.data.model.Product
 import com.officeworks.data.repository.CatalogueRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class CatalogueViewModel @Inject constructor(private val repository: CatalogueRepository) : ViewModel() {
+@Suppress("TooManyFunctions")
+class CatalogueViewModel @Inject constructor(private val repository: CatalogueRepository) :
+    ViewModel() {
+    private var categoryLoadJob: Job? = null
+    private var searchJob: Job? = null
     var products by mutableStateOf<List<Product>>(emptyList())
         private set
     var featured by mutableStateOf<List<Product>>(emptyList())
@@ -28,6 +35,10 @@ class CatalogueViewModel @Inject constructor(private val repository: CatalogueRe
     var selected by mutableStateOf<Product?>(null)
         private set
     var searchResults by mutableStateOf<List<Product>?>(null)
+        private set
+    var searchQuery by mutableStateOf("")
+        private set
+    var recentSearches by mutableStateOf<List<String>>(emptyList())
         private set
     var loading by mutableStateOf(false)
         private set
@@ -44,15 +55,66 @@ class CatalogueViewModel @Inject constructor(private val repository: CatalogueRe
         categories = products.map(Product::category).distinct().sorted()
     }
 
+    @Suppress("TooGenericExceptionCaught")
     fun openCategory(name: String) {
+        categoryLoadJob?.cancel()
         selectedCategory = name
         category = null
-        request { category = repository.category(name) }
+        loading = true
+        error = null
+        categoryLoadJob = viewModelScope.launch {
+            try {
+                category = repository.category(name)
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                error = exception.message.orEmpty()
+            } finally {
+                if (isActive) loading = false
+            }
+        }
     }
 
+    @Suppress("TooGenericExceptionCaught")
     fun search(query: String) {
+        val normalizedQuery = query.trim()
+        if (normalizedQuery.length < 2) return
+        searchJob?.cancel()
+        searchQuery = normalizedQuery
+        recentSearches = (listOf(normalizedQuery) + recentSearches.filterNot {
+            it.equals(normalizedQuery, ignoreCase = true)
+        }).take(5)
         searchResults = null
-        request { searchResults = repository.search(query) }
+        loading = true
+        error = null
+        searchJob = viewModelScope.launch {
+            try {
+                searchResults = repository.search(normalizedQuery)
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                error = exception.message.orEmpty()
+            } finally {
+                if (isActive) loading = false
+            }
+        }
+    }
+
+    fun cancelSearch() {
+        searchJob?.cancel()
+        searchJob = null
+        searchQuery = ""
+        searchResults = null
+        loading = false
+        error = null
+    }
+
+    fun removeRecentSearch(query: String) {
+        recentSearches = recentSearches.filterNot { it == query }
+    }
+
+    fun clearRecentSearches() {
+        recentSearches = emptyList()
     }
 
     fun openProduct(product: Product) {
@@ -80,7 +142,7 @@ class CatalogueViewModel @Inject constructor(private val repository: CatalogueRe
                 repository.submitEnquiry(EnquiryRequest(item.id, name, email, phone, message))
                 submissionComplete = true
             } catch (exception: Exception) {
-                error = exception.message ?: "We couldn't send your enquiry. Please try again."
+                error = exception.message.orEmpty()
             } finally {
                 sending = false
             }
@@ -95,7 +157,7 @@ class CatalogueViewModel @Inject constructor(private val repository: CatalogueRe
             try {
                 action()
             } catch (exception: Exception) {
-                error = exception.message ?: "Something went wrong. Please try again."
+                error = exception.message.orEmpty()
             } finally {
                 loading = false
             }

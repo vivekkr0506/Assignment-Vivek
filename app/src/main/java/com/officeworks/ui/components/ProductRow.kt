@@ -16,32 +16,59 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.officeworks.R
 import com.officeworks.data.model.Product
+import com.officeworks.ui.theme.CatalogueColors
+import com.officeworks.ui.theme.CatalogueTextStyles
 
 @Composable
 fun ProductRow(product: Product, onClick: () -> Unit) {
     Card(
-        Modifier.fillMaxWidth().clickable(onClick = onClick),
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = CatalogueColors.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            RemoteProductImage(product.id, Modifier.size(94.dp).clip(RoundedCornerShape(13.dp)))
+            RemoteProductImage(product.id, Modifier
+                .size(94.dp)
+                .clip(RoundedCornerShape(13.dp)))
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text(product.category.toCategoryTitle().uppercase(), fontSize = 9.sp, letterSpacing = 1.2.sp, color = Color(0xFF74857D), fontWeight = FontWeight.SemiBold)
-                Text(product.title, fontSize = 15.sp, lineHeight = 19.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold, color = Color(0xFF21352E), modifier = Modifier.padding(top = 4.dp))
-                Text("★ ${"%.1f".format(product.ratingScore)}  ·  ${product.ratingCount} reviews", fontSize = 11.sp, color = Color(0xFF8A7946), modifier = Modifier.padding(top = 4.dp))
-                Text("$${"%.2f".format(product.price)}", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color(0xFF183C35), modifier = Modifier.padding(top = 5.dp))
+                Text(
+                    product.category.toCategoryTitle().uppercase(),
+                    style = CatalogueTextStyles.productCategory
+                )
+                Text(
+                    product.title,
+                    style = CatalogueTextStyles.productTitle,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+                Text(
+                    stringResource(
+                        R.string.product_reviews,
+                        product.ratingScore,
+                        product.ratingCount
+                    ),
+                    style = CatalogueTextStyles.productRating,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+                Text(
+                    stringResource(R.string.product_price, product.price),
+                    style = CatalogueTextStyles.productPrice,
+                    modifier = Modifier.padding(top = 5.dp)
+                )
             }
         }
     }
 }
 
-fun String.toCategoryTitle() = replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+fun String.toCategoryTitle() =
+    replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }

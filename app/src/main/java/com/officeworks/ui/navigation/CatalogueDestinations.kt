@@ -6,6 +6,7 @@ object CatalogueDestinations {
     const val HOME = "home"
     const val CATEGORIES = "categories"
     const val SEARCH = "search"
+    const val ALL_PRODUCTS = "products"
     const val CATEGORY = "category/{categoryName}"
     const val PRODUCT = "product/{productId}"
     const val ENQUIRY = "enquiry"

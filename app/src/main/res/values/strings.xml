@@ -1,3 +1,93 @@
 <resources>
     <string name="app_name">MarketPlace</string>
+    <!-- Navigation -->
+    <string name="navigation_discover">Discover</string>
+    <string name="navigation_categories">Categories</string>
+    <string name="navigation_search">Search</string>
+    <string name="navigation_discover_icon">⌂</string>
+    <string name="navigation_categories_icon">▦</string>
+    <string name="navigation_search_icon">⌕</string>
+
+    <!-- Brand -->
+    <string name="brand_monogram">MP</string>
+    <string name="brand_name">MARKET PLACE</string>
+    <string name="brand_tagline">Objects for living</string>
+
+    <!-- Shared components -->
+    <string name="common_open_category">Open category</string>
+    <string name="common_try_again">Try again</string>
+    <string name="common_go_back">Go back</string>
+    <string name="common_product_image">Product image</string>
+    <string name="common_image_placeholder">✦</string>
+    <string name="common_success_checkmark">✓</string>
+
+    <!-- Home screen -->
+    <string name="home_hero_kicker">THE EVERYDAY EDIT</string>
+    <string name="home_hero_title">Good things,\nwell chosen.</string>
+    <string name="home_hero_description">Browse considered finds for home and life.</string>
+    <string name="home_categories_title">Shop by category</string>
+    <string name="home_categories_subtitle">A place for everything</string>
+    <string name="home_top_rated_title">Top rated</string>
+    <string name="home_top_rated_subtitle">Loved by our customers</string>
+    <string name="home_all_products">All products</string>
+
+    <!-- Categories screen -->
+    <string name="categories_title">Explore categories</string>
+    <string name="categories_subtitle">Find your next favourite</string>
+    <string name="categories_empty_marker">•</string>
+
+    <!-- Category screen -->
+    <string name="category_featured_title">Top rated</string>
+    <string name="category_featured_subtitle">The standouts in this collection</string>
+    <string name="category_more_title">More to explore</string>
+    <string name="category_more_subtitle">Every find in this category</string>
+
+    <!-- All products screen -->
+    <string name="all_products_title">All products</string>
+
+    <!-- Search screen -->
+    <string name="search_title">Search the catalogue</string>
+    <string name="search_subtitle">Try a product, material or category</string>
+    <string name="search_input_hint">What are you looking for?</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_minimum_query">Enter at least 2 characters to search.</string>
+    <string name="search_recent_title">Recent searches</string>
+    <string name="search_clear_all">Clear all</string>
+    <string name="search_recent_empty">Your recent searches will appear here.</string>
+    <string name="search_remove">Remove</string>
+    <string name="search_no_results_icon_description">No search results</string>
+    <string name="search_no_results_title">No results found</string>
+    <string name="search_no_results_message">We couldn\'t find anything for “%1$s”. Try another product or category.</string>
+    <string name="search_field_hint">Search products, materials, categories</string>
+    <string name="search_clear_description">Clear search</string>
+
+    <!-- Product and product detail -->
+    <string name="product_reviews">★ %1$.1f  ·  %2$d reviews</string>
+    <string name="product_price">$%1$.2f</string>
+    <string name="product_detail_title">Product details</string>
+    <string name="product_detail_about">About this find</string>
+    <string name="product_detail_enquire">Enquire product</string>
+
+    <!-- Enquiry screen -->
+    <string name="enquiry_title">Send an enquiry</string>
+    <string name="enquiry_intro">Let\'s talk about it</string>
+    <string name="enquiry_name_hint">Your name</string>
+    <string name="enquiry_email_hint">Email address</string>
+    <string name="enquiry_phone_hint">Phone (optional)</string>
+    <string name="enquiry_message_hint">Anything else? (optional)</string>
+    <string name="enquiry_privacy_note">Your details will be shared with our sales team to help with your enquiry.</string>
+    <string name="enquiry_invalid_name">Enter your name (at least 2 characters).</string>
+    <string name="enquiry_invalid_email">Enter a valid email address.</string>
+    <string name="enquiry_send">Send enquiry</string>
+    <string name="enquiry_sending">Sending…</string>
+    <string name="enquiry_send_failed">We couldn\'t send your enquiry. Please try again.</string>
+
+    <!-- Thanks screen -->
+    <string name="thanks_title">Thank you</string>
+    <string name="thanks_fallback_product">this product</string>
+    <string name="thanks_confirmation">Your enquiry about %1$s has been sent. Our team will be in touch.</string>
+    <string name="thanks_done">Back to discover</string>
+
+    <!-- Errors -->
+    <string name="error_generic">Something went wrong. Please try again.</string>
 </resources>

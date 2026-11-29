@@ -8,9 +8,9 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import com.officeworks.ui.CatalogueApp
 import com.officeworks.ui.CatalogueViewModel
+import com.officeworks.ui.theme.CatalogueColors
 import com.officeworks.ui.theme.OfficeWorksTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             OfficeWorksTheme(dynamicColor = false) {
-                Surface(Modifier.fillMaxSize(), color = Color(0xFFF8F7F4)) {
+                Surface(Modifier.fillMaxSize(), color = CatalogueColors.background) {
                     CatalogueApp(viewModel)
                 }
             }

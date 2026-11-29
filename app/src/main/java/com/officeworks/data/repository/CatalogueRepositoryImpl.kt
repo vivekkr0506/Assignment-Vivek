@@ -15,5 +15,6 @@ class CatalogueRepositoryImpl @Inject constructor(
     override suspend fun category(name: String): CategoryProducts = api.category(name)
     override suspend fun search(query: String): List<Product> = api.search(query)
     override suspend fun product(id: Int): Product = api.product(id)
-    override suspend fun submitEnquiry(enquiry: EnquiryRequest): EnquiryResponse = api.submitEnquiry(enquiry)
+    override suspend fun submitEnquiry(enquiry: EnquiryRequest): EnquiryResponse =
+        api.submitEnquiry(enquiry)
 }
