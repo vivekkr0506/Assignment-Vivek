@@ -40,7 +40,7 @@ npm ci
 npm run dev
 ```
 
-The API listens on port `3000`. Verify it at `http://localhost:3000/health`. Product browsing works without an SMTP server; submitting enquiries also requires a reachable SMTP server. The default SMTP host and port are `localhost:1025`. To test the full enquiry flow without Docker, install and run Mailpit locally on port `1025` in a second terminal. Mailpit's web inbox defaults to `http://localhost:8025`.
+The API listens on port `3000`. Verify it at `http://localhost:3000/health`. **Without Docker, the API and catalogue browsing still work, but enquiry email will not work unless you also run a reachable SMTP server.** The default SMTP host and port are `localhost:1025`. To test the full enquiry flow without Docker, install and run Mailpit locally on port `1025` in a second terminal. Mailpit's web inbox defaults to `http://localhost:8025`.
 
 The backend reads these optional environment variables; the defaults are suitable for local Mailpit:
 
