@@ -1,9 +1,9 @@
 package com.officeworks.di
 
 import com.officeworks.BuildConfig
-import com.officeworks.data.CatalogueApi
-import com.officeworks.data.CatalogueRepository
-import com.officeworks.data.CatalogueRepositoryImpl
+import com.officeworks.data.remote.CatalogueApi
+import com.officeworks.data.repository.CatalogueRepository
+import com.officeworks.data.repository.CatalogueRepositoryImpl
 import dagger.Binds
 import dagger.Module
 import dagger.Provides

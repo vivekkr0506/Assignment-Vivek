@@ -5,20 +5,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.officeworks.data.CatalogueRepository
-import com.officeworks.data.CategoryProducts
-import com.officeworks.data.EnquiryRequest
-import com.officeworks.data.Product
+import com.officeworks.data.model.CategoryProducts
+import com.officeworks.data.model.EnquiryRequest
+import com.officeworks.data.model.Product
+import com.officeworks.data.repository.CatalogueRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-enum class CataloguePage { HOME, CATEGORIES, SEARCH, CATEGORY, DETAIL, ENQUIRY, THANKS }
-
 @HiltViewModel
 class CatalogueViewModel @Inject constructor(private val repository: CatalogueRepository) : ViewModel() {
-    var page by mutableStateOf(CataloguePage.HOME)
-        private set
     var products by mutableStateOf<List<Product>>(emptyList())
         private set
     var featured by mutableStateOf<List<Product>>(emptyList())
@@ -39,6 +35,8 @@ class CatalogueViewModel @Inject constructor(private val repository: CatalogueRe
         private set
     var sending by mutableStateOf(false)
         private set
+    var submissionComplete by mutableStateOf(false)
+        private set
 
     fun loadHome() = request {
         products = repository.products()
@@ -49,7 +47,6 @@ class CatalogueViewModel @Inject constructor(private val repository: CatalogueRe
     fun openCategory(name: String) {
         selectedCategory = name
         category = null
-        page = CataloguePage.CATEGORY
         request { category = repository.category(name) }
     }
 
@@ -60,23 +57,27 @@ class CatalogueViewModel @Inject constructor(private val repository: CatalogueRe
 
     fun openProduct(product: Product) {
         selected = product
-        page = CataloguePage.DETAIL
-        request { selected = repository.product(product.id) }
+        loadProduct(product.id)
     }
 
-    fun showPage(destination: CataloguePage) {
-        page = destination
-        error = null
+    fun loadProduct(id: Int) {
+        selected = products.firstOrNull { it.id == id } ?: selected
+        request { selected = repository.product(id) }
+    }
+
+    fun consumeSubmissionComplete() {
+        submissionComplete = false
     }
 
     fun submit(name: String, email: String, phone: String, message: String) {
         val item = selected ?: return
         sending = true
+        submissionComplete = false
         error = null
         viewModelScope.launch {
             try {
                 repository.submitEnquiry(EnquiryRequest(item.id, name, email, phone, message))
-                page = CataloguePage.THANKS
+                submissionComplete = true
             } catch (exception: Exception) {
                 error = exception.message ?: "We couldn't send your enquiry. Please try again."
             } finally {

@@ -1,4 +1,4 @@
-package com.officeworks.data
+package com.officeworks.data.model
 
 data class Product(
     val id: Int,
@@ -14,6 +14,5 @@ data class Product(
 }
 
 data class ProductRating(val rate: Double, val count: Int)
+
 data class CategoryProducts(val featured: List<Product>, val products: List<Product>)
-data class EnquiryRequest(val productId: Int, val name: String, val email: String, val phone: String, val message: String)
-data class EnquiryResponse(val status: String, val message: String)
