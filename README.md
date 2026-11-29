@@ -2,6 +2,10 @@
 
 A small product catalogue proof of concept built for the AI-Native Engineer challenge. The Android client uses Kotlin and Jetpack Compose. A TypeScript API owns all product-source access and sends enquiry emails through a locally runnable SMTP sink.
 
+## Technology choices
+
+The challenge calls for a mobile client and allows an Android implementation, so Kotlin and Jetpack Compose provide a native Android app with declarative UI and lifecycle-aware state. Node.js with TypeScript and Fastify keeps the backend lightweight for catalogue I/O and email delivery, while TypeScript types and Zod validation make API boundaries easier to review. The API isolates the mobile app from the product source and SMTP provider, so either integration can be replaced without changing the Android UI.
+
 ## Project layout
 
 - `app/` — Android application (Compose UI, MVVM, Hilt, Retrofit).

@@ -25,5 +25,5 @@
 
 - Email delivery is synchronous in this proof of concept. A production system should persist enquiries, send asynchronously, retry transient delivery failures and expose a traceable enquiry ID.
 - The local Android configuration uses HTTP to reach the host API from an emulator. A deployed build should use HTTPS and a build-type-specific server URL.
-- Add Android ViewModel and UI tests with fake repositories, accessibility review, retry/backoff policy and image caching before shipping beyond the PoC.
+- The critical-path Android ViewModel and Compose tests are included. Before shipping beyond the PoC, expand coverage for form validation, accessibility, retry/backoff policy and image caching.
 - Add pagination and server-side caching if the product catalogue grows.
