@@ -11,37 +11,66 @@ A small product catalogue proof of concept built for the AI-Native Engineer chal
 - `AI_USAGE.md` — tools, prompts, review notes and actual time spent.
 - `backend/src/*.test.ts` — focused API and catalogue unit tests.
 
-## Run the backend and local email inbox
+## Setup and run
 
-Requirements: Node.js 22+, npm, and Docker Compose.
+### Requirements
+
+- Android Studio with Android SDK 37 and a Java 17 Gradle JDK.
+- Node.js 22+ and npm to run the API locally or run backend checks.
+- Docker Desktop with Docker Compose is optional. It is the quickest way to run the API and local email inbox together.
+- Internet access is required for the API to retrieve catalogue data and product images from Fake Store API.
+
+### Start the API and local email inbox with Docker (recommended)
+
+From the repository root:
 
 ```sh
 docker compose up --build
 ```
 
-The API listens on `http://localhost:3000`; Mailpit's inbox is at `http://localhost:8025`. The API fetches catalogue data from Fake Store API at request time. Enquiries are validated by the API and delivered to `sales@example.test` through Mailpit. No paid email account is needed for the demo.
+This starts the API at `http://localhost:3000` and Mailpit at `http://localhost:8025`. Check the API at `http://localhost:3000/health`; it should return `{"status":"ok"}`. Enquiries are sent to the demo recipient `sales@example.test`, and can be inspected in the Mailpit inbox. No account or real email credentials are required. Stop the services with `Ctrl+C`; run `docker compose down` to remove the containers.
 
-For development without Docker, run Mailpit locally, then:
+### Run the API without Docker
+
+Docker is not required to run the API. Install Node.js 22+, install dependencies, and start the server:
 
 ```sh
 cd backend
-npm install
+npm ci
 npm run dev
 ```
 
-Copy `.env.example` to `.env` and adjust SMTP settings only when using a different local SMTP server. Do not commit `.env` or real credentials.
+The API listens on port `3000`. Verify it at `http://localhost:3000/health`. Product browsing works without an SMTP server; submitting enquiries also requires a reachable SMTP server. The default SMTP host and port are `localhost:1025`. To test the full enquiry flow without Docker, install and run Mailpit locally on port `1025` in a second terminal. Mailpit's web inbox defaults to `http://localhost:8025`.
 
-## Run the Android app
+The backend reads these optional environment variables; the defaults are suitable for local Mailpit:
 
-Start the API first, then open this project in Android Studio and run the `app` configuration on an Android Emulator. The default API base URL is `http://10.0.2.2:3000`, the Android Emulator's host-machine alias.
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `3000` | API listening port |
+| `SMTP_HOST` | `localhost` | SMTP server hostname |
+| `SMTP_PORT` | `1025` | SMTP server port |
+| `SALES_EMAIL` | `sales@example.test` | Enquiry recipient |
+| `MAIL_FROM` | `catalogue@example.test` | Sender address |
 
-For a physical Android device, set `catalogueApiBaseUrl` to the host computer's LAN address and ensure the phone can reach that address, for example:
+Set these in the shell or IDE run configuration when using another SMTP provider. `backend/.env.example` lists the local defaults; the app reads process environment variables, so a `.env` file is not loaded automatically. Do not commit real credentials.
+
+### Run the Android app
+
+Start the API first. Open the repository in Android Studio and run the `app` configuration on an Android Emulator. The default API URL, `http://10.0.2.2:3000`, uses the Android Emulator's host-machine alias; no app configuration change is needed for the default emulator setup.
+
+To build and install from the command line:
+
+```sh
+./gradlew installDebug
+```
+
+For a physical Android device, connect the device and computer to the same network, then set the API URL to the computer's LAN IP address:
 
 ```sh
 ./gradlew installDebug -PcatalogueApiBaseUrl=http://192.168.1.20:3000
 ```
 
-Replace the sample IP with the host's address on the same network. The local build permits cleartext HTTP to make this local-only setup work; use HTTPS for a deployed environment.
+Replace `192.168.1.20` with the computer's reachable LAN address. Allow inbound connections to port `3000` if the computer firewall blocks the device. The local build permits cleartext HTTP for development; use HTTPS for a deployed environment.
 
 ## Acceptance criteria covered
 
